@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Motorização e Transmissão — Demo</title>
+    <style>
+        :root{
+    --bg:#f4f6f8;
+    --card:#fff;
+    --accent:#0b63d4;
+    --muted:#6b7280;
+}
+body{
+    font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+    margin:0;
+    background:var(--bg);
+    color:#111;
+}
+
+/* HEADER atualizado – sem barra azul e título centrado */
+header{
+    background:transparent;
+    color:#111;
+    padding:1rem 1.25rem;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    font-size:1.4rem;
+    text-align:center;
+}
+
+main{
+    max-width:1000px;
+    margin:1.25rem auto;
+    padding:0 1rem;
+}
+
+.grid{
+    display:grid;
+    gap:1rem;
+    grid-template-columns:1fr 320px;
+}
+
+.engines{
+    display:grid;
+    gap:0.75rem;
+}
+
+.card{
+    background:var(--card);
+    padding:0.85rem;
+    border-radius:8px;
+    box-shadow:0 1px 2px rgba(13,20,30,0.05);
+}
+
+.engine-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:.5rem;
+}
+
+.engine-title h3{
+    margin:.25rem 0;
+    font-size:1rem;
+}
+
+.specs{
+    font-size:.95rem;
+    color:var(--muted);
+    margin:0.25rem 0 0;
+}
+
+.specs li{
+    margin:0.35rem 0;
+}
+
+.controls{
+    position:sticky;
+    top:1rem;
+}
+
+label{
+    font-size:.9rem;
+    color:var(--muted);
+    display:block;
+    margin-bottom:.35rem;
+}
+
+select, button{
+    width:100%;
+    padding:.5rem .6rem;
+    border-radius:6px;
+    border:1px solid #d1d5db;
+    background:white;
+    font-size:1rem;
+}
+
+.summary{
+    margin-top:.75rem;
+}
+
+.highlight{
+    color:var(--accent);
+    font-weight:600;
+}
+
+footer{
+    max-width:1000px;
+    margin:1rem auto 3rem;
+    padding:0 1rem;
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+.badge{
+    background:#eef5ff;
+    color:var(--accent);
+    padding:.2rem .5rem;
+    border-radius:999px;
+    font-size:.8rem;
+}
+
+@media(max-width:800px){
+    .grid{grid-template-columns:1fr;}
+    .controls{position:static;}
+}
+
+/* estilo leve para opções desativadas em alguns browsers */
+select option:disabled {
+    color: #9aa0a6;
+}
+
+.nav-arrow{
+    position:fixed;
+    top:20px;
+    width:42px;
+    height:42px;
+    background:#ffffffcc;
+    backdrop-filter:blur(6px);
+    border-radius:50%;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:0.2s;
+}
+
+.nav-arrow:hover{
+    transform:scale(1.08);
+}
+
+.nav-left{
+    left:20px;
+}
+
+.nav-right{
+    right:20px;
+}
+
+.nav-arrow svg{
+    width:22px;
+    height:22px;
+    fill:#333;
+}
+    </style>
+</head>
+<body>
+    <!-- Setas de navegação -->
+<div class="nav-arrow nav-left" id="btnPrev" title="Voltar">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></path></svg>
+</div>
+
+<div class="nav-arrow nav-right" id="btnNext" title="Avançar">
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></path></svg>
+</div>
+    <header>
+        <h1>Motorização e Transmissão</h1>
+        <p style="margin:.35rem 0 0; font-size:.9rem; opacity:.9">Escolha a motorização e a transmissão para ver características e estimativas.</p>
+    </header>
+
+    <main>
+        <div class="grid">
+            <section class="engines">
+                <div class="card">
+                    <div class="engine-title">
+                        <h3>Diesel 1 — 1.6 TDI 125 CV</h3>
+                        <span class="badge">Diesel</span>
+                    </div>
+                    <ul class="specs">
+                        <li>Potência: 125 CV @ 3500 rpm</li>
+                        <li>Binário: 250 Nm @ 1750-3000 rpm</li>
+                        <li>Consumo combinado: 4.0–4.5 L/100km</li>
+                        <li>Emissões CO₂: 110–125 g/km</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="engine-title">
+                        <h3>Diesel 2 — 2.0 TDI 190 CV</h3>
+                        <span class="badge">Diesel</span>
+                    </div>
+                    <ul class="specs">
+                        <li>Potência: 190 CV @ 3500 rpm</li>
+                        <li>Binário: 400 Nm @ 1750-3000 rpm</li>
+                        <li>Consumo combinado: 4.7–5.3 L/100km</li>
+                        <li>Emissões CO₂: 130–160 g/km</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="engine-title">
+                        <h3>Gasolina 1 — 1.0 TSI 105 CV</h3>
+                        <span class="badge" style="background:#fff0db;color:#b45b00">Gasolina</span>
+                    </div>
+                    <ul class="specs">
+                        <li>Potência: 105 CV @ 5500 rpm</li>
+                        <li>Binário: 200 Nm @ 2000-3500 rpm</li>
+                        <li>Consumo combinado: 5.5–6.2 L/100km</li>
+                        <li>Emissões CO₂: 125–145 g/km</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="engine-title">
+                        <h3>Gasolina 2 — 1.5 TSI 160 CV</h3>
+                        <span class="badge" style="background:#fff0db;color:#b45b00">Gasolina</span>
+                    </div>
+                    <ul class="specs"></ul>
+                        <li>Potência: 160 CV @ 5000-6000 rpm</li>
+                        <li>Binário: 250 Nm @ 1500-3500 rpm</li>
+                        <li>Consumo combinado: 6.1–6.7 L/100km</li>
+                        <li>Emissões CO₂: 130–155 g/km</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="engine-title">
+                        <h3>Desportiva — 2.0 Turbo 320 CV</h3>
+                        <span class="badge" style="background:#ffeef0;color:#b40d2e">Desportivo</span>
+                    </div>
+                    <ul class="specs">
+                        <li>Potência: 320 CV @ 6200 rpm</li>
+                        <li>Binário: 480 Nm @ 2000-4500 rpm</li>
+                        <li>0–100 km/h: 4.3 s</li>
+                        <li>Consumo combinado: 8.5–9.5 L/100km</li>
+                    </ul>
+                </div>
+            </section>
+
+            <aside class="controls card">
+                <div>
+                    <label for="engineSelect">Selecionar motorização</label>
+                    <select id="engineSelect" aria-label="Selecionar motorização">
+                        <option value="diesel1">Diesel — 1.6 TDI 125 CV</option>
+                        <option value="diesel2">Diesel — 2.0 TDI 190 CV</option>
+                        <option value="gas1">Gasolina — 1.0 TSI 105 CV</option>
+                        <option value="gas2">Gasolina — 1.5 TSI 160 CV</option>
+                        <option value="sport">Gasolina — 2.0 Turbo 320 CV</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:.75rem">
+                    <label for="transSelect">Selecionar transmissão</label>
+                    <select id="transSelect" aria-label="Selecionar transmissão">
+                        <option value="manual">Manual — 6 velocidades</option>
+                        <option value="autoComfort">Automática — 8 velocidades (Comfort)</option>
+                        <option value="dct">DCT — 7 velocidades (Desportiva)</option>
+                    </select>
+                </div>
+
+                <div class="summary">
+                    <h4 style="margin:.5rem 0 .25rem">Resumo selecionado</h4>
+                    <p style="margin:.25rem 0">Motorização: <span id="sumEngine" class="highlight">1.6 TDI 115 CV</span></p>
+                    <p style="margin:.25rem 0">Transmissão: <span id="sumTrans" class="highlight">Manual 6v</span></p>
+                    <p style="margin:.25rem 0">Estimativa 0–100 km/h: <span id="sumAccel" class="highlight">11.0 s</span></p>
+                    <p style="margin:.25rem 0">Consumo combinado estimado: <span id="sumFuel" class="highlight">4.5 L/100km</span></p>
+                </div>
+
+                <div style="margin-top:.6rem">
+                    <button id="applyBtn">Aplicar seleção</button>
+                </div>
+
+                <div style="margin-top:.9rem; font-size:.85rem; color:var(--muted)" id="compatNote">
+                    Nota: valores são estimativas exemplares e dependerão de configuração final, massa, condutor e condições.
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        Versão demo — lista de motorização e opções de transmissão. Ajuste para dados reais do fabricante conforme necessário.
+    </footer>
+
+    <script>
+        // Preço acumulado vindo das páginas anteriores
+    const previousTotal = Number(localStorage.getItem("vehicleTotal")) || 0;
+
+        // Dados das motorizações e transmissões (valores demonstrativos)
+        const engines = {
+            diesel1: {name:'1.6 TDI 115 CV (Diesel)', accel:11.0, fuel:4.5},
+            diesel2: {name:'2.0 TDI 190 CV (Diesel)', accel:7.8, fuel:5.5},
+            gas1:    {name:'1.0 TSI 110 CV (Gasolina)', accel:10.8, fuel:6.0},
+            gas2:    {name:'1.5 TSI 150 CV (Gasolina)', accel:8.9, fuel:6.4},
+            sport:   {name:'2.0 Turbo 320 CV (Desportivo)', accel:4.6, fuel:9.5}
+        };
+
+        const transModifiers = {
+            manual:      {name:'Manual — 6 velocidades', accelFactor:1.00, fuelFactor:1.00},
+            autoComfort: {name:'Automática — 8 velocidades (Comfort)', accelFactor:1.05, fuelFactor:0.95},
+            dct:         {name:'DCT — 7 velocidades (Desportiva)', accelFactor:0.93, fuelFactor:1.05}
+        };
+
+        const engineSelect = document.getElementById('engineSelect');
+        const transSelect = document.getElementById('transSelect');
+        const sumEngine = document.getElementById('sumEngine');
+        const sumTrans = document.getElementById('sumTrans');
+        const sumAccel = document.getElementById('sumAccel');
+        const sumFuel = document.getElementById('sumFuel');
+        const applyBtn = document.getElementById('applyBtn');
+        const compatNote = document.getElementById('compatNote');
+
+        function enforceCompatibility() {
+            const isSport = engineSelect.value === 'sport';
+            for (const opt of transSelect.options) {
+                if (isSport) {
+                    // Apenas DCT disponível para motor desportivo
+                    opt.disabled = (opt.value !== 'dct');
+                    opt.title = opt.disabled ? 'Não compatível com motorização desportiva' : '';
+                } else {
+                    opt.disabled = false;
+                    opt.title = '';
+                }
+            }
+            // Se a seleção atual ficou desativada, forçar DCT
+            if (transSelect.options[transSelect.selectedIndex] && transSelect.options[transSelect.selectedIndex].disabled) {
+                transSelect.value = 'dct';
+            }
+            // atualizar nota de compatibilidade
+            compatNote.textContent = isSport
+                ? 'Nota: Motorização desportiva apenas compatível com transmissão DCT.'
+                : 'Nota: valores são estimativas exemplares e dependerão de configuração final, massa, condutor e condições.';
+        }
+
+        function updateSummary(){
+            // aplicar compatibilidade antes de calcular
+            enforceCompatibility();
+
+            const e = engines[engineSelect.value];
+            const t = transModifiers[transSelect.value];
+            const accel = (e.accel * t.accelFactor);
+            const fuel = (e.fuel * t.fuelFactor);
+            sumEngine.textContent = e.name;
+            sumTrans.textContent = t.name;
+            sumAccel.textContent = accel.toFixed(1) + ' s';
+            sumFuel.textContent = fuel.toFixed(1) + ' L/100km';
+        }
+
+        engineSelect.addEventListener('change', updateSummary);
+        transSelect.addEventListener('change', updateSummary);
+
+        applyBtn.addEventListener('click',()=>{
+            // Simples feedback — aqui poderia enviar para servidor ou mudar configuração do veículo
+            applyBtn.textContent = 'Selecionado ✓';
+            setTimeout(()=> applyBtn.textContent = 'Aplicar seleção', 1400);
+        });
+
+        // Inicializar resumo e regras de compatibilidade
+        updateSummary();
+            // Navegação das setas
+    document.getElementById('btn<Pr>ev').addEventListener('click', () => {
+        window.location.href = "personalizarint&ext.html";
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+        window.location.href = "extras.html";
+    });
+    </script>
+</body>
+</html>

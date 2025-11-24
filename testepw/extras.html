@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Configurador de Extras</title>
+    <style>
+        :root{
+            --accent:#0a66c2;
+            --bg:#f5f7fb;
+            --card:#fff;
+            --muted:#6b7280;
+        }
+        body{
+            font-family: Inter, system-ui, Arial;
+            margin:0;
+            background:var(--bg);
+            color:#111827;
+        }
+        .wrap{
+            max-width:1100px;
+            margin:28px auto;
+            display:grid;
+            grid-template-columns: 1fr 340px;
+            gap:20px;
+            padding:20px;
+        }
+        .panel{
+            background:var(--card);
+            border-radius:10px;
+            padding:18px;
+            box-shadow:0 6px 18px rgba(12,20,30,.06);
+        }
+
+        /* Left: imagem e extras */
+        .car-visual{
+            display:flex;
+            gap:18px;
+            align-items:flex-start;
+        }
+        .car-image{
+            width:420px;
+            height:240px;
+            background:linear-gradient(180deg,#e6eefc,#fff);
+            border-radius:8px;
+            position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            box-shadow: inset 0 -20px 30px rgba(0,0,0,0.03);
+        }
+        /* simple SVG car placeholder */
+        .car-image svg{ width:86%; height:auto; }
+
+        .extras-list{
+            flex:1;
+            display:grid;
+            grid-template-columns: repeat(2,1fr);
+            gap:10px;
+        }
+        .extra{
+            display:flex;
+            gap:10px;
+            align-items:center;
+            padding:8px;
+            border-radius:8px;
+            background:linear-gradient(180deg, #ffffff, #fbfdff);
+            border:1px solid rgba(11,22,45,0.03);
+        }
+        .extra svg{ width:34px; height:34px; flex-shrink:0; opacity:.95 }
+        .extra .meta{ font-size:13px; line-height:1; }
+        .extra .meta .name{ font-weight:600; }
+        .extra .meta .price{ color:var(--muted); font-size:12px; margin-top:4px; }
+
+        /* Right: packs and summary */
+        .packs{
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+        }
+        .packs h3{ margin:0 0 6px 0; font-size:16px; display:flex; justify-content:space-between; align-items:center; }
+        .pack{
+            border-radius:8px;
+            padding:12px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            background:linear-gradient(180deg,#ffffff,#fbfdff);
+            border:1px solid rgba(11,22,45,0.04);
+        }
+        .pack .info{ font-size:14px; }
+        .pack .price{ font-weight:700; color:var(--accent); }
+        .summary{
+            margin-top:8px;
+            padding:12px;
+            border-radius:8px;
+            background:linear-gradient(180deg,#fff,#fbfdff);
+            border:1px solid rgba(11,22,45,0.04);
+            font-size:14px;
+        }
+        .summary .row{ display:flex; justify-content:space-between; margin-bottom:8px; color:var(--muted) }
+        .summary .total{ font-weight:800; font-size:18px; color:#0b1226; }
+
+        .controls { display:flex; align-items:center; gap:8px; }
+        input[type="checkbox"] { width:18px; height:18px; }
+        .locked { font-size:12px; color:#9aa3b2; margin-left:6px; }
+
+        /* small responsive */
+        @media(max-width:980px){
+            .wrap{ grid-template-columns: 1fr; padding:12px }
+            .car-image{ width:100%; height:220px }
+        }
+        .nav-arrow{
+            position:fixed;
+            top:20px;
+            width:42px;
+            height:42px;
+            background:#ffffffcc;
+            backdrop-filter:blur(6px);
+            border-radius:50%;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            cursor:pointer;
+            z-index:9999;
+            transition:0.2s;
+        }
+        .nav-arrow:hover{
+            transform:scale(1.08);
+        }
+
+        .nav-left{
+            left:20px;
+        }
+        .nav-right{
+            right:20px;
+        }
+
+        .nav-arrow svg{
+            width:22px;
+            height:22px;
+            fill:#333;
+        }
+    </style>
+</head>
+<body>
+        <!-- Setas de navegação -->
+<div class="nav-arrow nav-left" id="btnPrev" title="Voltar">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></path></svg>
+</div>
+
+<div class="nav-arrow nav-right" id="btnNext" title="Avançar">
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></path></svg>
+</div>
+    <div class="wrap">
+        <div class="panel">
+            <h2 style="margin:0 0 12px 0">Imagem: Veículo e Extras</h2>
+            <div class="car-visual">
+                <div class="car-image" aria-hidden="true">
+                    <!-- minimal SVG car illustration -->
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img">
+                        <defs>
+                            <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0" stop-color="#bfe0ff"/>
+                                <stop offset="1" stop-color="#fff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="800" height="400" fill="url(#g)"/>
+                        <g transform="translate(40,70)">
+                            <path d="M40 180 L120 120 L540 120 L660 180 L660 220 L40 220 Z" fill="#dbefff" stroke="#9cc0ff" stroke-width="6"/>
+                            <rect x="140" y="80" width="320" height="80" rx="22" fill="#ecf6ff" stroke="#9cc0ff" stroke-width="5"/>
+                            <circle cx="160" cy="240" r="36" fill="#222" />
+                            <circle cx="540" cy="240" r="36" fill="#222" />
+                            <circle cx="160" cy="240" r="18" fill="#7f8fa6"/>
+                            <circle cx="540" cy="240" r="18" fill="#7f8fa6"/>
+                        </g>
+                        <text x="50" y="30" font-size="18" fill="#1f2937">Visualização rápida</text>
+                    </svg>
+                </div>
+
+                <div style="flex:1">
+                    <h3 style="margin:0 0 10px 0">Extras disponíveis</h3>
+                    <div class="extras-list" id="extrasList">
+                        <!-- extras injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="packs">
+                <h3>Car Packs
+                    <span style="font-size:12px; color:var(--muted)">Rápido: selecione conjuntos completos</span>
+                </h3>
+
+                <label class="pack" title="Luxury Pack">
+                    <div class="info">
+                        <div style="font-weight:700">Luxury Pack</div>
+                        <div style="font-size:13px; color:var(--muted)">Inclui couro, som premium, iluminação ambiente, assentos aquecidos</div>
+                    </div>
+                    <div class="controls">
+                        <div class="price">+ €8.000</div>
+                        <input id="packLuxury" type="checkbox" />
+                    </div>
+                </label>
+
+                <label class="pack" title="Sport Pack">
+                    <div class="info">
+                        <div style="font-weight:700">Sport Pack</div>
+                        <div style="font-size:13px; color:var(--muted)">Inclui suspensão, escape desportivo, jantes especiais, bancos desportivos</div>
+                    </div>
+                    <div class="controls">
+                        <div class="price">+ €6.500</div>
+                        <input id="packSport" type="checkbox" />
+                    </div>
+                </label>
+
+                <div class="summary" id="summary">
+                    <div class="row"><span>Preço base</span><span id="basePrice">€35.000</span></div>
+                    <div class="row"><span>Extras selecionados</span><span id="extrasPrice">€0</span></div>
+                    <div class="row"><span>Packs</span><span id="packsPrice">€0</span></div>
+                    <hr style="border:none;border-top:1px solid #eef2f7;margin:8px 0" />
+                    <div class="row total"><span>Total</span><span id="totalPrice">€35.000</span></div>
+                    <div style="margin-top:8px; font-size:13px; color:var(--muted)">
+                        Packs adicionam um valor fixo mas trazem uma seleção de extras incluídos no configurador. Pode escolher ambos.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados do configurador (resumido)
+        const basePrice = 35000;
+        const extras = [
+            { id: 'leather', name: 'Estofos em couro', price: 2500, icon: '🛋️' },
+            { id: 'heated', name: 'Assentos aquecidos', price: 700, icon: '🔥' },
+            { id: 'ambient', name: 'Iluminação ambiente', price: 400, icon: '💡' },
+            { id: 'premiumAudio', name: 'Som premium', price: 1200, icon: '🔊' },
+            { id: 'sportSusp', name: 'Suspensão desportiva', price: 1800, icon: '🏎️' },
+            { id: 'sportSeats', name: 'Bancos desportivos', price: 1600, icon: '🪑' },
+            { id: 'alloyWheels', name: 'Jantes especiais', price: 2200, icon: '⚙️' },
+            { id: 'sportExhaust', name: 'Escape desportivo', price: 1400, icon: '🎺' },
+            { id: 'brakeUpgrade', name: 'Travões reforçados', price: 1300, icon: '🛑' },
+            { id: 'sunroof', name: 'Tecto de abrir', price: 1000, icon: '🌤️' }
+        ];
+
+        // Packs: price and included extras (ids)
+        const packs = {
+            luxury: { price: 8000, includes: ['leather','heated','ambient','premiumAudio'] },
+            sport: { price: 6500, includes: ['sportSusp','sportSeats','alloyWheels','sportExhaust','brakeUpgrade'] }
+        };
+
+        const extrasListEl = document.getElementById('extrasList');
+        const packLuxuryEl = document.getElementById('packLuxury');
+        const packSportEl = document.getElementById('packSport');
+        const basePriceEl = document.getElementById('basePrice');
+        const extrasPriceEl = document.getElementById('extrasPrice');
+        const packsPriceEl = document.getElementById('packsPrice');
+        const totalPriceEl = document.getElementById('totalPrice');
+
+        basePriceEl.textContent = formatMoney(basePrice);
+
+        // State
+        const state = {
+            selectedExtras: new Set(), // individually selected extras (not from packs)
+            packsSelected: { luxury:false, sport:false }
+        };
+
+        // Render extras into DOM
+        extras.forEach(e=>{
+            const div = document.createElement('div');
+            div.className = 'extra';
+            div.innerHTML = `
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+                    <div style="font-size:20px">${e.icon}</div>
+                </div>
+                <div style="flex:1">
+                    <div class="meta">
+                        <div class="name">${e.name}</div>
+                        <div class="price">+ ${formatMoney(e.price)}</div>
+                    </div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end">
+                    <input type="checkbox" data-id="${e.id}" />
+                    <div class="locked" style="display:none">Incluído</div>
+                </div>
+            `;
+            extrasListEl.appendChild(div);
+        });
+
+        // Helper: find checkbox by extra id
+        function getExtraCheckbox(id){
+            return extrasListEl.querySelector(`input[type="checkbox"][data-id="${id}"]`);
+        }
+
+        // Update UI according to pack selection and individual selections
+        function refreshUI(){
+            // which extras are included by packs
+            const includedBy = {};
+            if(state.packsSelected.luxury) packs.luxury.includes.forEach(id=> includedBy[id] = (includedBy[id]||[]).concat('luxury'));
+            if(state.packsSelected.sport) packs.sport.includes.forEach(id=> includedBy[id] = (includedBy[id]||[]).concat('sport'));
+
+            // update each extra checkbox & locked label
+            extras.forEach(e=>{
+                const cb = getExtraCheckbox(e.id);
+                const lock = cb.parentElement.querySelector('.locked');
+                if(includedBy[e.id]){
+                    // mark as checked and disabled (part of pack)
+                    cb.checked = true;
+                    cb.disabled = true;
+                    lock.style.display = 'block';
+                    lock.textContent = includedBy[e.id].length>1 ? 'Incluído (ambos os packs)' : `Incluído (${includedBy[e.id][0]})`;
+                } else {
+                    // enable and reflect individual selection
+                    cb.disabled = false;
+                    cb.checked = state.selectedExtras.has(e.id) || false;
+                    lock.style.display = 'none';
+                }
+            });
+
+            // Calculate prices
+            // Extras price: sum of individually selected extras + any extras not included by packs but checked individually
+            let extrasTotal = 0;
+            extras.forEach(e=>{
+                const cb = getExtraCheckbox(e.id);
+                const included = cb.checked && !cb.disabled; // checked and not disabled => individually selected
+                if(included) extrasTotal += e.price;
+            });
+
+            // Packs price: sum of selected pack prices
+            let packsTotal = 0;
+            if(state.packsSelected.luxury) packsTotal += packs.luxury.price;
+            if(state.packsSelected.sport) packsTotal += packs.sport.price;
+
+            const total = basePrice + extrasTotal + packsTotal;
+
+            extrasPriceEl.textContent = formatMoney(extrasTotal);
+            packsPriceEl.textContent = formatMoney(packsTotal);
+            totalPriceEl.textContent = formatMoney(total);
+        }
+
+        // Interactions
+        // Individual extras toggles
+        extrasListEl.addEventListener('change', (ev)=>{
+            if(ev.target.matches('input[type="checkbox"]')){
+                const id = ev.target.dataset.id;
+                if(ev.target.disabled) return; // shouldn't happen
+                if(ev.target.checked) state.selectedExtras.add(id);
+                else state.selectedExtras.delete(id);
+                refreshUI();
+            }
+        });
+
+        // Pack toggles
+        packLuxuryEl.addEventListener('change',(e)=>{
+            state.packsSelected.luxury = e.target.checked;
+            refreshUI();
+        });
+        packSportEl.addEventListener('change',(e)=>{
+            state.packsSelected.sport = e.target.checked;
+            refreshUI();
+        });
+
+        // Format money (euros)
+        function formatMoney(n){
+            return '€' + n.toLocaleString('pt-PT');
+        }
+
+        // Initial render
+        refreshUI();
+                 // Navegação das setas
+    document.getElementById('btnPrev').addEventListener('click', () => {
+        window.location.href = "motoretransmissao.html";
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+        window.location.href = "visualizacaogeral.html";
+    });
+    </script>
+</body>
+</html>

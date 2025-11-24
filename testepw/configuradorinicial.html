@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Configuração de Veículos — Início</title>
+    <style>
+        :root{
+            --bg:#eef2f7; --card:#ffffff; --accent:#1e88e5; --muted:#6b7280;
+            --radius:12px; --shadow:0 8px 24px rgba(24,39,75,0.1);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto;
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{
+            background:var(--bg);
+            color:#111;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .container{
+            width:100%;
+            max-width:900px;
+            padding:32px;
+        }
+        header{margin-bottom:22px;text-align:center}
+        h1{font-size:2rem;font-weight:700;margin-bottom:8px}
+        p.lead{color:var(--muted);font-size:1.05rem}
+
+        .welcome-box{
+            background:var(--card);
+            padding:20px 24px;
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            margin-bottom:26px;
+            text-align:center;
+        }
+        .welcome-box h2{
+            margin-bottom:10px;
+            font-size:1.4rem;
+        }
+        .welcome-box p{
+            color:var(--muted);
+            font-size:0.98rem;
+        }
+
+        .card{
+            background:var(--card);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            padding:24px;
+        }
+
+        label{display:block;font-size:1rem;color:var(--muted);margin-bottom:8px}
+        select{
+            width:100%;padding:12px;border:1px solid #dce1e9;border-radius:8px;background:#fff;font-size:1rem;
+        }
+        .actions{margin-top:18px;display:flex;justify-content:flex-end}
+        .btn{
+            padding:12px 20px;
+            border:0;
+            border-radius:8px;
+            background:var(--accent);
+            color:#fff;
+            cursor:pointer;
+            font-size:1rem;
+            font-weight:600;
+            transition:opacity .2s;
+        }
+        .btn:hover{opacity:.85}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Configuração de Veículos</h1>
+            <p class="lead">Escolha o tipo de carro para iniciar a configuração.</p>
+        </header>
+
+        <section class="welcome-box">
+            <h2>Bem-vindo ao Configurador</h2>
+            <p>Este configurador permite iniciar a seleção do seu veículo. As opções detalhadas e ajustes avançados encontram-se nas páginas seguintes.</p>
+        </section>
+
+        <main class="card" aria-label="Início da configuração">
+            <form id="start-config" aria-label="Tipo de carro">
+                <label for="body-type">Tipo de carro</label>
+                <select id="body-type" name="body-type" aria-label="Selecionar tipo de carro">
+                    <option value="">-- Selecionar --</option>
+                    <option value="hatch">Hatch</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="suv">SUV</option>
+                </select>
+
+                <div class="actions">
+    <button type="button" class="btn" id="back-btn" style="background:#6b7280;">Voltar</button>
+    <button type="button" class="btn" id="continue-btn">Continuar</button>
+</div>
+    </form>
+        </main>
+            </div>
+            <script>
+                document.getElementById('continue-btn').addEventListener('click', () => {
+            const val = document.getElementById('body-type').value;
+            if(!val){
+                alert('Escolha Hatch, Sedan ou SUV para continuar.');
+                return;
+            }
+
+            // Preços por tipo de chassis
+            const chassisPrices = {
+                hatch: 20000,
+                sedan: 28000,
+                suv: 35000
+            };
+
+            // Guardar seleção e preço
+            localStorage.setItem("selectedChassis", val);
+            localStorage.setItem("chassisPrice", chassisPrices[val]);
+
+            location.href = 'personalizarint&ext.html';
+        });
+        document.getElementById('back-btn').addEventListener('click', () => {
+            history.back();
+        });
+    </script>
+</body>
+</html>
